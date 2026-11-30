@@ -363,6 +363,48 @@
             <i class="fa-solid fa-right-to-bracket"></i> Daxil ol
           </button>
         </form>
+<!-- Forgot Password Link -->
+<div class="form-footer-link" id="forgotLink"
+     style="margin-top:14px">
+    <a href="#" onclick="showForgotForm(event)">
+        Şifrənizi unutmusunuz?
+    </a>
+</div>
+
+<!-- Forgot Password Form -->
+<form id="forgotForm" class="hidden">
+
+    <div class="field">
+        <label>
+            <i class="fa-solid fa-envelope"></i>
+            Email ünvanı
+        </label>
+
+        <input
+            type="email"
+            id="forgotEmail"
+            placeholder="email@example.com"
+            required
+            autocomplete="email">
+    </div>
+
+    <button type="submit"
+            class="btn-submit"
+            id="forgotBtn">
+
+        <i class="fa-solid fa-paper-plane"></i>
+        Bərpa linki göndər
+    </button>
+
+    <button type="button"
+            class="btn-back"
+            onclick="backToLogin()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Geri qayıt
+    </button>
+
+</form>
 
         <!-- OTP -->
         <div id="otpForm" class="hidden">
@@ -400,45 +442,11 @@
         <div class="secure-note">
         </div>
 
-        <!-- <div
-          style="margin-top:20px;padding-top:20px;border-top:1px solid #e8dfc8">
-          <p
-            style="font-size:.75rem;color:#6b5c3e;text-align:center;margin-bottom:12px">
-            Provider və ya Admin olaraq giriş edin
-          </p>
-          <div style="display:flex;gap:10px">
-            <a href="../../provider/auth/login.html"
-              style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-             padding:10px;border-radius:10px;
-             background:#f3ede0;border:1.5px solid #e8dfc8;
-             color:#1a1208;font-size:.78rem;font-weight:600;
-             text-decoration:none;transition:all .18s ease"
-              onmouseover="this.style.borderColor='#c9912f';this.style.background='#fdf3e0'"
-              onmouseout="this.style.borderColor='#e8dfc8';this.style.background='#f3ede0'">
-              <i class="fa-solid fa-user-tie" style="color:#c9912f"></i>
-              Provider girişi
-            </a>
-            <a href="../../admin/auth/login.html"
-              style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-             padding:10px;border-radius:10px;
-             background:#f3ede0;border:1.5px solid #e8dfc8;
-             color:#1a1208;font-size:.78rem;font-weight:600;
-             text-decoration:none;transition:all .18s ease"
-              onmouseover="this.style.borderColor='#c9912f';this.style.background='#fdf3e0'"
-              onmouseout="this.style.borderColor='#e8dfc8';this.style.background='#f3ede0'">
-              <i class="fa-solid fa-shield-halved" style="color:#c9912f"></i>
-              Admin girişi
-            </a>
-          </div>
-        </div> -->
+        
       </div>
     </div>
 
     <script>
-  // const BASE = 'http://localhost:5291/api';
-  // const Token = {
-  //   set: (a,r) => { localStorage.setItem('accessToken',a); localStorage.setItem('refreshToken',r) },
-  // };
 
   const BASE = 'http://localhost:5291/api';
   const Token = {
@@ -468,7 +476,99 @@
   }
 
   let currentUser = '';
+// Forgot Password Form
+function showForgotForm(event) {
+    event.preventDefault();
 
+    hideAlert();
+
+    document.getElementById('credForm').classList.add('hidden');
+    document.getElementById('otpForm').classList.add('hidden');
+
+    document.getElementById('forgotForm').classList.remove('hidden');
+    document.getElementById('forgotLink').classList.add('hidden');
+
+    document.getElementById('divider').classList.add('hidden');
+    document.getElementById('regLink').classList.add('hidden');
+
+    document.getElementById('cardTitle').textContent =
+        'Şifrəni bərpa et';
+
+    document.getElementById('cardSub').textContent =
+        'Hesabınıza bağlı email ünvanını daxil edin';
+}
+
+
+// Forgot Password Request
+document.getElementById('forgotForm')
+.addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+    hideAlert();
+
+    const btn = document.getElementById('forgotBtn');
+
+    btn.disabled = true;
+    btn.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Göndərilir...';
+
+    try {
+
+        const email = document
+            .getElementById('forgotEmail')
+            .value.trim();
+
+        const res = await fetch(
+            BASE + '/account/forgot-password',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    email: email
+                })
+            }
+        );
+
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+            throw new Error(
+                data.errors?.[0] ||
+                data.message ||
+                'Sorğu göndərilə bilmədi'
+            );
+        }
+
+        document.getElementById('forgotForm')
+            .classList.add('hidden');
+
+        document.getElementById('cardTitle').textContent =
+            'Email göndərildi';
+
+        document.getElementById('cardSub').textContent =
+            'Email ünvanınızı yoxlayın';
+
+        showAlert(
+            'Əgər bu email sistemdə qeydiyyatdadırsa, ' +
+            'şifrə bərpa təlimatı göndəriləcək.'
+        );
+
+    } catch (err) {
+
+        showAlert(err.message || 'Xəta baş verdi');
+
+    } finally {
+
+        btn.disabled = false;
+
+        btn.innerHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Bərpa linki göndər';
+    }
+});
   function togglePw() {
     const inp = document.getElementById('password');
     const ic  = document.getElementById('eyeIcon');
@@ -535,15 +635,37 @@
   }
 
   function backToLogin() {
-    document.getElementById('otpForm').classList.add('hidden');
-    document.getElementById('credForm').classList.remove('hidden');
-    document.getElementById('divider').classList.remove('hidden');
-    document.getElementById('regLink').classList.remove('hidden');
-    document.getElementById('cardTitle').textContent = 'Xoş gəldiniz';
-    document.getElementById('cardSub').textContent   = 'Hesabınıza daxil olun';
+
+    document.getElementById('otpForm')
+        .classList.add('hidden');
+
+    document.getElementById('forgotForm')
+        .classList.add('hidden');
+
+    document.getElementById('credForm')
+        .classList.remove('hidden');
+
+    document.getElementById('forgotLink')
+        .classList.remove('hidden');
+
+    document.getElementById('divider')
+        .classList.remove('hidden');
+
+    document.getElementById('regLink')
+        .classList.remove('hidden');
+
+    document.getElementById('cardTitle').textContent =
+        'Xoş gəldiniz';
+
+    document.getElementById('cardSub').textContent =
+        'Hesabınıza daxil olun';
+
     document.getElementById('otpCode').value = '';
+
+    document.getElementById('forgotEmail').value = '';
+
     hideAlert();
-  }
+}
 
   document.addEventListener('keypress', e => {
     if (e.key==='Enter' && !document.getElementById('otpForm').classList.contains('hidden')) verifyOtp();
