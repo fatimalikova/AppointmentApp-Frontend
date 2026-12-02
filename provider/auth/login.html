@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="az">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Provider Girişi — Appointment System</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
+  <head>
+    <meta charset="UTF-8"><meta name="viewport"
+      content="width=device-width,initial-scale=1">
+    <title>Provider Girişi — Appointment System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{
       min-height:100vh;display:flex;
@@ -307,180 +311,216 @@
       .left{display:none}
       .right{width:100%;padding:40px 28px}
     }
+
+    /* ── Forgot password ── */
+.alert-box.success{background:#e8f5ee;border-color:rgba(45,106,79,.25);color:#2d6a4f}
+.fp-link{text-align:center;margin-top:14px;font-size:.78rem}
+.fp-link a{color:#a8741f;font-weight:600;text-decoration:none}
+.fp-link a:hover{text-decoration:underline}
+.fp-hint{font-size:.8rem;color:#6b5c3e;line-height:1.6;margin-bottom:18px;text-align:center}
+.fp-code{text-align:center;letter-spacing:12px;font-size:1.4rem!important;font-weight:700!important}
+.fp-pw{position:relative}
+.fp-pw input{padding-right:42px!important}
+.fp-eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;color:#b8a898;cursor:pointer;font-size:.9rem}
+.fp-eye:hover{color:#6b5c3e}
+.fp-btn{width:100%;padding:13px;margin-top:8px;background:#c9912f;color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s ease;box-shadow:0 4px 16px rgba(201,145,47,.3)}
+.fp-btn:hover:not(:disabled){background:#a8741f;transform:translateY(-1px)}
+.fp-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.fp-btn-ghost{width:100%;padding:11px;margin-top:10px;background:transparent;color:#6b5c3e;border:1.5px solid #e8dfc8;border-radius:10px;font-size:.875rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s ease}
+.fp-btn-ghost:hover:not(:disabled){background:#f3ede0;border-color:#d4c49a;color:#1a1208}
+.fp-btn-ghost:disabled{opacity:.5;cursor:not-allowed}
+
   </style>
-</head>
-<body>
+  </head>
+  <body>
 
-<!-- LEFT -->
-<div class="left">
-  <div class="left-grid"></div>
+    <!-- LEFT -->
+    <div class="left">
+      <div class="left-grid"></div>
 
-  <!-- Floating icons -->
-  <div class="floats" id="floats"></div>
+      <!-- Floating icons -->
+      <div class="floats" id="floats"></div>
 
-  <div class="left-brand">
-    <div class="left-brand-icon"><i class="fa-solid fa-calendar-check"></i></div>
-    <div class="left-brand-name">Appointment<small>PROVIDER</small></div>
-  </div>
+      <div class="left-brand">
+        <div class="left-brand-icon"><i
+            class="fa-solid fa-calendar-check"></i></div>
+        <div class="left-brand-name">Appointment<small>PROVIDER</small></div>
+      </div>
 
-  <div class="left-main">
-    <div class="left-tag">
-      <i class="fa-solid fa-circle"></i>
-      Provider Paneli
-    </div>
-    <h1 class="left-title">Biznesinizi<br><span class="accent">rəqəmsal</span><br>gücə çevirin</h1>
-    <p class="left-desc">
-      
-    </p>
-    <div class="features">
-      <div class="feature">
-        <div class="feature-icon"><i class="fa-solid fa-briefcase-medical"></i></div>
-        <div class="feature-text">
-          <b>Xidmət İdarəetməsi</b>
-          <span>Qiymət, müddət, kateqoriya idarəsi</span>
+      <div class="left-main">
+        <div class="left-tag">
+          <i class="fa-solid fa-circle"></i>
+          Provider Paneli
+        </div>
+        <h1 class="left-title">Biznesinizi<br><span
+            class="accent">rəqəmsal</span><br>gücə çevirin</h1>
+        <p class="left-desc">
+
+        </p>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon"><i
+                class="fa-solid fa-briefcase-medical"></i></div>
+            <div class="feature-text">
+              <b>Xidmət İdarəetməsi</b>
+              <span>Qiymət, müddət, kateqoriya idarəsi</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><i
+                class="fa-solid fa-calendar-days"></i></div>
+            <div class="feature-text">
+              <b>Ağıllı Təqvim</b>
+              <span>Gündəlik və həftəlik görüş cədvəli</span>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><i class="fa-solid fa-images"></i></div>
+            <div class="feature-text">
+              <b>Sosial Profil</b>
+              <span>Post paylaş, izləyicilərinlə əlaqədə ol</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
-        <div class="feature-text">
-          <b>Ağıllı Təqvim</b>
-          <span>Gündəlik və həftəlik görüş cədvəli</span>
+
+      <div class="left-footer">
+        © 2026 Appointment System. Bütün hüquqlar qorunur.
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="form-card"><br>
+        <!-- <div class="form-logo"><i class="fa-solid fa-calendar-check"></i></div> -->
+
+        <br><br><h2 class="form-title" id="cardTitle">Daxil olun</h2>
+        <p class="form-sub" id="cardSub">Provider panelinə giriş edin</p>
+
+        <div class="alert-box hidden" id="alertBox">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="alertMsg"></span>
+        </div>
+
+        <!-- Credentials -->
+        <form id="credForm">
+          <div class="field">
+            <label><i class="fa-solid fa-user"></i>İstifadəçi adı</label>
+            <input type="text" id="userName" placeholder="username" required
+              autocomplete="username">
+          </div>
+          <div class="field">
+            <label><i class="fa-solid fa-lock"></i>Şifrə</label>
+            <input type="password" id="password" placeholder="••••••••" required
+              autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-primary" id="credBtn">
+            <i class="fa-solid fa-right-to-bracket"></i> Daxil ol
+          </button>
+        </form>
+
+        <!-- Forgot: link -->
+        <div id="forgotLink" class="fp-link">
+          <a href="#" onclick="openForgot(event)">Şifrənizi unutmusunuz?</a>
+        </div>
+
+        <!-- Forgot: addım 1 — email -->
+        <form id="forgotForm" class="hidden" novalidate>
+          <div class="field">
+            <label><i class="fa-solid fa-envelope"></i>Email ünvanı</label>
+            <input type="email" id="forgotEmail" placeholder="email@example.com"
+              autocomplete="email">
+          </div>
+          <button type="submit" class="fp-btn" id="forgotBtn">
+            <i class="fa-solid fa-paper-plane"></i> Kod göndər
+          </button>
+          <button type="button" class="fp-btn-ghost" onclick="backToLogin()">
+            <i class="fa-solid fa-arrow-left"></i> Geri qayıt
+          </button>
+        </form>
+
+        <!-- Forgot: addım 2 — kod + yeni şifrə -->
+        <form id="resetForm" class="hidden" novalidate>
+          <p class="fp-hint">6 rəqəmli kod <strong
+              id="resetEmailLabel"></strong> ünvanına göndərildi.</p>
+
+          <div class="field">
+            <label><i class="fa-solid fa-key"></i>Doğrulama kodu</label>
+            <input type="text" id="resetCode" class="fp-code" maxlength="6"
+              inputmode="numeric" placeholder="000000"
+              autocomplete="one-time-code">
+          </div>
+
+          <div class="field">
+            <label><i class="fa-solid fa-lock"></i>Yeni şifrə</label>
+            <div class="fp-pw">
+              <input type="password" id="newPassword"
+                placeholder="Ən azı 8 simvol" autocomplete="new-password">
+              <button type="button" class="fp-eye"
+                onclick="togglePwField('newPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><i class="fa-solid fa-lock"></i>Yeni şifrə (təkrar)</label>
+            <div class="fp-pw">
+              <input type="password" id="confirmPassword"
+                placeholder="Şifrəni təkrar yazın" autocomplete="new-password">
+              <button type="button" class="fp-eye"
+                onclick="togglePwField('confirmPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="fp-btn" id="resetBtn">
+            <i class="fa-solid fa-check"></i> Şifrəni dəyiş
+          </button>
+          <button type="button" class="fp-btn-ghost" id="resendBtn"
+            onclick="resendCode()" disabled>
+            Kodu yenidən göndər
+          </button>
+          <button type="button" class="fp-btn-ghost" onclick="backToLogin()">
+            <i class="fa-solid fa-arrow-left"></i> Geri qayıt
+          </button>
+        </form>
+
+        <!-- OTP -->
+        <div id="otpForm" class="hidden">
+          <div class="otp-wrap">
+            <div class="otp-icon">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <p>Email-inizə <strong>6 rəqəmli</strong> doğrulama kodu
+              göndərildi</p>
+          </div>
+          <div class="field">
+            <label><i class="fa-solid fa-key"></i>Doğrulama kodu</label>
+            <input type="text" id="otpCode" class="otp-input"
+              maxlength="6" placeholder="000000"
+              inputmode="numeric" required autocomplete="one-time-code">
+          </div>
+          <button class="btn-primary" id="otpBtn" onclick="verifyOtp()">
+            <i class="fa-solid fa-shield-check"></i> Təsdiqlə
+          </button>
+          <button class="btn-ghost" onclick="backToLogin()">
+            <i class="fa-solid fa-arrow-left"></i> Geri qayıt
+          </button>
+        </div>
+
+        <div id="registerLink" class="reg-link">
+          Hesabınız yoxdur?
+          <a href="register.html">Qeydiyyatdan keçin</a>
+        </div>
+
+        <div class="form-footer">
         </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon"><i class="fa-solid fa-images"></i></div>
-        <div class="feature-text">
-          <b>Sosial Profil</b>
-          <span>Post paylaş, izləyicilərinlə əlaqədə ol</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="left-footer">
-    © 2026 Appointment System. Bütün hüquqlar qorunur.
-  </div>
-</div>
-
-<!-- RIGHT -->
-<div class="right">
-  <div class="form-card"><br>
-    <!-- <div class="form-logo"><i class="fa-solid fa-calendar-check"></i></div> -->
-
-    <br><br><h2 class="form-title" id="cardTitle">Daxil olun</h2>
-    <p class="form-sub" id="cardSub">Provider panelinə giriş edin</p>
-
-    <div class="alert-box hidden" id="alertBox">
-      <i class="fa-solid fa-circle-exclamation"></i>
-      <span id="alertMsg"></span>
     </div>
 
-    <!-- Credentials -->
-    <form id="credForm">
-      <div class="field">
-        <label><i class="fa-solid fa-user"></i>İstifadəçi adı</label>
-        <input type="text" id="userName" placeholder="username" required autocomplete="username">
-      </div>
-      <div class="field">
-        <label><i class="fa-solid fa-lock"></i>Şifrə</label>
-        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn-primary" id="credBtn">
-        <i class="fa-solid fa-right-to-bracket"></i> Daxil ol
-      </button>
-    </form>
-
-    <!-- Forgot Password Link -->
-<div class="form-footer-link"
-     id="forgotLink"
-     style="text-align:center; margin-top:14px; font-size:.78rem;">
-
-    <a href="#"
-       onclick="showForgotForm(event)"
-       style="color:#a8741f;font-weight:600;text-decoration:none;">
-
-        Şifrənizi unutmusunuz?
-
-    </a>
-</div>
-
-<!-- Forgot Password Form -->
-<form id="forgotForm" class="hidden">
-
-    <div class="field">
-        <label>
-            <i class="fa-solid fa-envelope"></i>
-            Email ünvanı
-        </label>
-
-        <input
-            type="email"
-            id="forgotEmail"
-            placeholder="email@example.com"
-            required
-            autocomplete="email">
-    </div>
-
-    <button type="submit"
-            class="btn-primary"
-            id="forgotBtn">
-
-        <i class="fa-solid fa-paper-plane"></i>
-        Bərpa linki göndər
-
-    </button>
-
-    <button type="button"
-            class="btn-ghost"
-            onclick="backToLogin()">
-
-        <i class="fa-solid fa-arrow-left"></i>
-        Geri qayıt
-
-    </button>
-
-</form>
-
-    <!-- OTP -->
-    <div id="otpForm" class="hidden">
-      <div class="otp-wrap">
-        <div class="otp-icon">
-          <i class="fa-solid fa-envelope-open-text"></i>
-        </div>
-        <p>Email-inizə <strong>6 rəqəmli</strong> doğrulama kodu göndərildi</p>
-      </div>
-      <div class="field">
-        <label><i class="fa-solid fa-key"></i>Doğrulama kodu</label>
-        <input type="text" id="otpCode" class="otp-input"
-          maxlength="6" placeholder="000000"
-          inputmode="numeric" required autocomplete="one-time-code">
-      </div>
-      <button class="btn-primary" id="otpBtn" onclick="verifyOtp()">
-        <i class="fa-solid fa-shield-check"></i> Təsdiqlə
-      </button>
-      <button class="btn-ghost" onclick="backToLogin()">
-        <i class="fa-solid fa-arrow-left"></i> Geri qayıt
-      </button>
-    </div>
-
-    <div id="registerLink" class="reg-link">
-      Hesabınız yoxdur?
-      <a href="register.html">Qeydiyyatdan keçin</a>
-    </div>
-
-    <div class="form-footer">
-    </div>
-  </div>
-</div>
-
-<script>
-  // const BASE = 'http://localhost:5291/api';
-  // const Token = {
-  //   set: (a,r) => {
-  //     localStorage.setItem('accessToken', a);
-  //     localStorage.setItem('refreshToken', r);
-  //   },
-  // };
+    <script>
 
 
   const BASE = 'http://localhost:5291/api';
@@ -519,226 +559,254 @@
     container.appendChild(el);
   }
 
-  let currentUser = '';
-// ── Forgot Password ──
 
-function showForgotForm(event) {
-    event.preventDefault();
 
-    hideAlert();
+const CFG = {
+  loginUrl:  '/account/login/provider',
+  loginOnly: ['credForm', 'forgotLink', 'registerLink'],
+  loginTitle: ['Daxil olun', 'Provider panelinə giriş edin'],
+  afterLogin: () => '../provider/dashboard.html',
+};
 
-    document.getElementById('credForm')
-        .classList.add('hidden');
 
-    document.getElementById('otpForm')
-        .classList.add('hidden');
+/* ═══════════ Görünüşlər ═══════════ */
+const VIEW_IDS = { otp: 'otpForm', forgot: 'forgotForm', reset: 'resetForm' };
+const ALL_IDS  = [...new Set([...CFG.loginOnly, 'otpForm', 'forgotForm', 'resetForm'])];
 
-    document.getElementById('forgotForm')
-        .classList.remove('hidden');
+function showView(view) {
+  const visible = view === 'login' ? CFG.loginOnly : [VIEW_IDS[view]];
+  ALL_IDS.forEach(id => document.getElementById(id)?.classList.toggle('hidden', !visible.includes(id)));
 
-    document.getElementById('forgotLink')
-        .classList.add('hidden');
-
-    document.getElementById('registerLink')
-        .classList.add('hidden');
-
-    document.getElementById('cardTitle').textContent =
-        'Şifrəni bərpa et';
-
-    document.getElementById('cardSub').textContent =
-        'Hesabınıza bağlı email ünvanını daxil edin';
-
-    setTimeout(() => {
-        document.getElementById('forgotEmail').focus();
-    }, 100);
+  const titles = {
+    login:  CFG.loginTitle,
+    otp:    ['2FA Doğrulama', 'Email-dəki kodu daxil edin'],
+    forgot: ['Şifrəni bərpa et', 'Hesabınıza bağlı email ünvanını daxil edin'],
+    reset:  ['Yeni şifrə təyin et', 'Emailə gələn kodu və yeni şifrənizi daxil edin'],
+  };
+  document.getElementById('cardTitle').textContent = titles[view][0];
+  document.getElementById('cardSub').textContent   = titles[view][1];
 }
 
+/* ═══════════ Alert ═══════════ */
+function showAlert(msg, type = 'error') {
+  const box = document.getElementById('alertBox');
+  document.getElementById('alertMsg').textContent = msg;
+  box.classList.toggle('success', type === 'success');
+  box.querySelector('i').className = type === 'success'
+    ? 'fa-solid fa-circle-check'
+    : 'fa-solid fa-circle-exclamation';
+  box.classList.remove('hidden');
+}
+function hideAlert() { document.getElementById('alertBox').classList.add('hidden'); }
 
-// ── Send Reset Link ──
+/* ═══════════ Köməkçilər ═══════════ */
+async function post(path, body) {
+  const res  = await fetch(BASE + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { /* JSON deyil */ }
 
-document.getElementById('forgotForm')
-.addEventListener('submit', async e => {
+  // Backend həm camelCase (MVC), həm PascalCase (exception middleware) qaytarır
+  const success = data.success ?? data.Success ?? res.ok;
+  const errors  = data.errors  ?? data.Errors  ?? [];
+  if (!res.ok || !success) throw new Error(errors[0] || 'Xəta baş verdi. Yenidən cəhd edin.');
+  return data.data ?? data.Data ?? null;
+}
 
-    e.preventDefault();
+async function withBusy(btn, busyHtml, fn) {
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = busyHtml;
+  try { return await fn(); }
+  finally { btn.disabled = false; btn.innerHTML = original; }
+}
 
-    hideAlert();
+function safeRedirect(target) {            // yalnız eyni origin-ə icazə verir
+  if (!target) return null;
+  try {
+    const url = new URL(target, location.href);
+    return url.origin === location.origin ? url.href : null;
+  } catch { return null; }
+}
 
-    const btn = document.getElementById('forgotBtn');
+function togglePwField(id, btn) {
+  const inp  = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.querySelector('i').className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+}
 
-    btn.disabled = true;
+function togglePw() {                      // client login səhifəsindəki şifrə gözü
+  const inp = document.getElementById('password');
+  const ic  = document.getElementById('eyeIcon');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  ic.className = inp.type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+}
 
-    btn.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Göndərilir...';
+/* Kod sahələrində yalnız rəqəm */
+['otpCode', 'resetCode'].forEach(id =>
+  document.getElementById(id).addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  }));
 
-    try {
+/* ═══════════ Login + 2FA ═══════════ */
+let currentUser = '';
 
-        const email = document
-            .getElementById('forgotEmail')
-            .value.trim();
-
-        const res = await fetch(
-            BASE + '/account/forgot-password',
-            {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                body: JSON.stringify({
-                    email: email
-                })
-            }
-        );
-
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-            throw new Error(
-                data.errors?.[0] ||
-                data.message ||
-                'Sorğu göndərilə bilmədi'
-            );
-        }
-
-        // Success message
-
-        const alertBox = document.getElementById('alertBox');
-
-        showAlert(
-            'Əgər bu email sistemdə qeydiyyatdadırsa, ' +
-            'şifrə bərpa təlimatı göndəriləcək.'
-        );
-
-        alertBox.style.background = '#eaf6ed';
-        alertBox.style.borderColor = '#b7dfc0';
-        alertBox.style.color = '#23783c';
-
-    }
-    catch (err) {
-
-        showAlert(
-            err.message || 'Xəta baş verdi'
-        );
-
-    }
-    finally {
-
-        btn.disabled = false;
-
-        btn.innerHTML =
-            '<i class="fa-solid fa-paper-plane"></i> Bərpa linki göndər';
-    }
+document.getElementById('credForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  hideAlert();
+  await withBusy(document.getElementById('credBtn'),
+    '<i class="fa-solid fa-spinner fa-spin"></i> Yoxlanılır...', async () => {
+      try {
+        currentUser = document.getElementById('userName').value.trim();
+        await post(CFG.loginUrl, {
+          userName: currentUser,
+          password: document.getElementById('password').value,
+        });
+        showView('otp');
+        setTimeout(() => document.getElementById('otpCode').focus(), 100);
+      } catch (err) {
+        showAlert(err.message || 'Giriş uğursuz oldu');
+      }
+    });
 });
-  function showAlert(msg) {
-    document.getElementById('alertMsg').textContent = msg;
-    document.getElementById('alertBox').classList.remove('hidden');
+
+async function verifyOtp() {
+  hideAlert();
+  const code = document.getElementById('otpCode').value.trim();
+  if (code.length !== 6) return showAlert('6 rəqəmli kodu daxil edin');
+
+  const btn = document.getElementById('otpBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yoxlanılır...';
+  try {
+    const tokens = await post('/account/verify-2fa', { userName: currentUser, code });
+    Token.set(tokens.accessToken, tokens.refreshToken);
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Uğurlu!';
+    setTimeout(() => { window.location.href = CFG.afterLogin(); }, 400);
+  } catch (err) {
+    showAlert(err.message || 'Kod yanlışdır');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Təsdiqlə';
   }
-  function hideAlert() {
-    document.getElementById('alertBox').classList.add('hidden');
-  }
+}
+document.getElementById('otpCode').addEventListener('keydown', e => {
+  if (e.key === 'Enter') verifyOtp();
+});
 
-  document.getElementById('credForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    hideAlert();
-    const btn = document.getElementById('credBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yoxlanılır...';
-    try {
-      currentUser = document.getElementById('userName').value;
-      const res = await fetch(BASE + '/account/login/provider', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userName: currentUser,
-          password: document.getElementById('password').value
-        }),
-      });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.errors?.[0]);
+/* ═══════════ Şifrə bərpası ═══════════ */
+let resetEmail  = '';
+let resendTimer = null;
 
-      document.getElementById('credForm').classList.add('hidden');
-      document.getElementById('registerLink').classList.add('hidden');
-      document.getElementById('otpForm').classList.remove('hidden');
-      document.getElementById('cardTitle').textContent = '2FA Doğrulama';
-      document.getElementById('cardSub').textContent   = 'Email-dəki kodu daxil edin';
-      setTimeout(() => document.getElementById('otpCode').focus(), 100);
-    } catch(err) {
-      showAlert(err.message || 'Giriş uğursuz oldu');
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Daxil ol';
-    }
-  });
-
-  async function verifyOtp() {
-    hideAlert();
-    const btn = document.getElementById('otpBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Yoxlanılır...';
-    try {
-      const res = await fetch(BASE + '/account/verify-2fa', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userName: currentUser,
-          code: document.getElementById('otpCode').value
-        }),
-      });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.errors?.[0]);
-      Token.set(data.data.accessToken, data.data.refreshToken);
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Uğurlu!';
-      setTimeout(() => { window.location.href = '../provider/dashboard.html'; }, 400);
-    } catch(err) {
-      showAlert(err.message || 'Kod yanlışdır');
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Təsdiqlə';
-    }
-  }
-
-  function backToLogin() {
-
-    document.getElementById('otpForm')
-        .classList.add('hidden');
-
-    document.getElementById('forgotForm')
-        .classList.add('hidden');
-
-    document.getElementById('credForm')
-        .classList.remove('hidden');
-
-    document.getElementById('forgotLink')
-        .classList.remove('hidden');
-
-    document.getElementById('registerLink')
-        .classList.remove('hidden');
-
-    document.getElementById('cardTitle').textContent =
-        'Daxil olun';
-
-    document.getElementById('cardSub').textContent =
-        'Provider panelinə giriş edin';
-
-    document.getElementById('otpCode').value = '';
-
-    document.getElementById('forgotEmail').value = '';
-
-    // Alert reset
-    const alertBox = document.getElementById('alertBox');
-
-    alertBox.style.background = '';
-    alertBox.style.borderColor = '';
-    alertBox.style.color = '';
-
-    hideAlert();
+function openForgot(e) {
+  e.preventDefault();
+  hideAlert();
+  showView('forgot');
+  setTimeout(() => document.getElementById('forgotEmail').focus(), 100);
 }
 
-  document.addEventListener('keypress', e => {
-    if (e.key === 'Enter' && !document.getElementById('otpForm').classList.contains('hidden')) {
-      verifyOtp();
+/* Addım 1 — email göndər */
+document.getElementById('forgotForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  hideAlert();
+  const email = document.getElementById('forgotEmail').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return showAlert('Düzgün email ünvanı daxil edin');
+
+  await withBusy(document.getElementById('forgotBtn'),
+    '<i class="fa-solid fa-spinner fa-spin"></i> Göndərilir...', async () => {
+      try {
+        await post('/account/forgot-password', { email });
+        goToResetStep(email);
+      } catch (err) {
+        showAlert(err.message);
+      }
+    });
+});
+
+function goToResetStep(email) {
+  resetEmail = email;
+  document.getElementById('resetEmailLabel').textContent = email;
+  ['resetCode', 'newPassword', 'confirmPassword'].forEach(id => document.getElementById(id).value = '');
+  showView('reset');
+  // Cavab həmişə eynidir — email sistemdə olub-olmamasından asılı olmayaraq
+  showAlert('Əgər bu email sistemdə qeydiyyatdadırsa, 6 rəqəmli kod göndərildi.', 'success');
+  startResendCooldown(60);
+  setTimeout(() => document.getElementById('resetCode').focus(), 100);
+}
+
+function startResendCooldown(seconds) {
+  const btn = document.getElementById('resendBtn');
+  clearInterval(resendTimer);
+  let left = seconds;
+  btn.disabled = true;
+  const tick = () => {
+    if (left <= 0) {
+      clearInterval(resendTimer);
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Kodu yenidən göndər';
+      return;
     }
-  });
+    btn.innerHTML = `<i class="fa-regular fa-clock"></i> Yenidən göndər (${left}s)`;
+    left--;
+  };
+  tick();
+  resendTimer = setInterval(tick, 1000);
+}
+
+async function resendCode() {
+  hideAlert();
+  try {
+    await post('/account/forgot-password', { email: resetEmail });
+    showAlert('Kod yenidən göndərildi.', 'success');
+    startResendCooldown(60);
+  } catch (err) {
+    showAlert(err.message);
+  }
+}
+
+/* Addım 2 — kod + yeni şifrə */
+document.getElementById('resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  hideAlert();
+
+  const code = document.getElementById('resetCode').value.trim();
+  const pw   = document.getElementById('newPassword').value;
+  const pw2  = document.getElementById('confirmPassword').value;
+
+  if (!/^\d{6}$/.test(code)) return showAlert('6 rəqəmli kodu daxil edin');
+  if (pw.length < 8)         return showAlert('Şifrə ən azı 8 simvol olmalıdır');
+  if (pw !== pw2)            return showAlert('Şifrələr üst-üstə düşmür');
+
+  await withBusy(document.getElementById('resetBtn'),
+    '<i class="fa-solid fa-spinner fa-spin"></i> Dəyişdirilir...', async () => {
+      try {
+        await post('/account/reset-password', {
+          email: resetEmail, code, newPassword: pw, confirmPassword: pw2,
+        });
+        clearInterval(resendTimer);
+        resetEmail = '';
+        ['forgotEmail', 'resetCode', 'newPassword', 'confirmPassword', 'password']
+          .forEach(id => document.getElementById(id).value = '');
+        showView('login');
+        showAlert('Şifrəniz dəyişdirildi. İndi yeni şifrə ilə daxil ola bilərsiniz.', 'success');
+      } catch (err) {
+        showAlert(err.message);
+      }
+    });
+});
+
+function backToLogin() {
+  clearInterval(resendTimer);
+  hideAlert();
+  ['otpCode', 'forgotEmail', 'resetCode', 'newPassword', 'confirmPassword']
+    .forEach(id => document.getElementById(id).value = '');
+  resetEmail = '';
+  showView('login');
+}
 </script>
-</body>
+  </body>
 </html>
